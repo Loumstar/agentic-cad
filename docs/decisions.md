@@ -104,7 +104,12 @@ These decisions were agreed between Louis and Claude in the setup sessions on 20
 
 **D28. Headless FreeCAD for now.** Fusion 360 is dropped for now because its API only runs inside the desktop app, so it can't run at scale.
 
-**D29. Docker, not conda.** Tooling runs in one Docker image (Ubuntu, FreeCAD, trimesh, the `cad-inspect` server). Nothing conda-related goes on the host.
+**D29. Docker, not conda.** Tooling runs in Docker, and nothing conda-related goes on the host. Updated 2026-12-07:
+- Each CAD backend gets its own image, **named by what's inside, not by who uses it**:
+  - `docker/freecad.Dockerfile` (→ `agentic-cad/freecad`): Debian trixie, FreeCAD 1.0.0 and trimesh. Both the builder and the judge need it.
+  - `docker/inspect.Dockerfile` (→ `agentic-cad/inspect`): builds on the FreeCAD image and adds the `cad-inspect` server, so the builder and the judge always share one FreeCAD version.
+- A future backend experiment (e.g. build123d) gets its own `<backend>.Dockerfile`.
+- *Why Debian:* Ubuntu 24.04 has no arm64 FreeCAD package, and 22.04 only has 0.19.
 
 **D30. Git is local.** Louis handles the remote and all pushing.
 
@@ -162,8 +167,8 @@ A hook also checks paths. Design data (`knowledge`, `spec`, `run`, `eval`) chang
 
 1. Documentation and `git init`: done.
 2. Commit conventions: commitlint and the path-check hook.
-3. The Docker image: headless FreeCAD + trimesh.
-4. The `cad-inspect` MCP server, one tool at a time, registered in `.mcp.json`.
+3. The FreeCAD image (`docker/freecad.Dockerfile`): done. The smoke test passed: a `Params` spreadsheet drives the labelled features, then the part is saved as FCStd, exported as STL, and checked with trimesh.
+4. The `cad-inspect` MCP server (`docker/inspect.Dockerfile`), one tool at a time, registered in `.mcp.json`.
 5. Connect the judge agent to `cad-inspect`.
 6. A smoke test: build a simple test part, then judge it, end to end.
 7. The first real spec: Jobo 1540, through `/cad-spec`.

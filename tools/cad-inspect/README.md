@@ -28,9 +28,9 @@ New tools are added only when the judge reports a check as UNTESTED for lack of 
 
 ## Runtime (planned)
 
-- **Docker image:** Ubuntu with FreeCAD from Ubuntu's own packages, run headless with `freecadcmd`, plus Python with `trimesh` and the MCP server. Built for arm64, since the host is an Apple Silicon Mac. Docker Desktop must be running.
-- **Connection:** registered in the repo's `.mcp.json` as a stdio server, launched with `docker run -i --rm -v <repo>:/work <image>`.
-- **The same image runs FreeCAD for builds**, so the builder and the judge use the same FreeCAD version. How the builder calls it will go in `knowledge/tools/freecad.md`.
+- **Docker image:** `docker/inspect.Dockerfile` → `agentic-cad/inspect`. It builds `FROM agentic-cad/freecad` (Debian trixie, FreeCAD 1.0.0, trimesh) and adds the MCP server. Docker Desktop must be running.
+- **Connection:** registered in the repo's `.mcp.json` as a stdio server, launched with `docker run -i --rm -v <repo>:/work agentic-cad/inspect`.
+- **Builds use the FreeCAD image underneath this one**, so the builder and the judge always run the same FreeCAD version. How the builder calls it is in `knowledge/tools/freecad.md`.
 
 ## Security
 

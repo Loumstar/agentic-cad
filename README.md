@@ -56,7 +56,7 @@ docs/decisions.md             # every agreed decision, with the reason; plus hyp
 knowledge/                    # notes shared by builder and judge (format: knowledge/README.md)
   conventions.md  engineering.md  printing.md  tools/freecad.md
 tools/cad-inspect/            # the judge's measuring tools (MCP server, runs in Docker)
-docker/                       # the shared image: headless FreeCAD + trimesh + cad-inspect
+docker/                       # images named by contents: freecad.Dockerfile (CAD runtime), inspect.Dockerfile (+ cad-inspect)
 .claude/skills/               # cad-spec, cad-build, cad-eval, cad-note
 .claude/agents/cad-evaluator.md
 .githooks/                    # commitlint + scope/path check
@@ -80,8 +80,8 @@ experiments/
 
 - **Claude Code.** The skills and the judge agent live in `.claude/`.
 - **Commit hooks.** Run `npm install`, then `git config core.hooksPath .githooks`. Commits use Conventional Commits with the standard types, and the domain goes in the scope (`knowledge`, `spec`, `run`, `eval`, `inspect`, `skills`, `agents`, `template`, `docker`, `repo`). The hook keeps design data out of mixed commits (decision D33).
-- **Docker Desktop.** FreeCAD and `cad-inspect` run in Docker. Nothing conda-related is installed on the host.
+- **Docker Desktop.** FreeCAD and `cad-inspect` run in Docker. Nothing conda-related is installed on the host. Build the CAD runtime with `docker build -f docker/freecad.Dockerfile -t agentic-cad/freecad docker`.
 
 ## Status
 
-Built so far: the workflow, the skills, the knowledge base structure and the commit conventions. Next up: the Docker image, then `cad-inspect` one tool at a time, then an end-to-end smoke test, then the first real spec (a Jobo 1540 roller extender). The full build order is in `docs/decisions.md`.
+Built so far: the workflow, the skills, the knowledge base structure, the commit conventions and the FreeCAD image. Next up: `cad-inspect` one tool at a time, then an end-to-end smoke test, then the first real spec (a Jobo 1540 roller extender). The full build order is in `docs/decisions.md`.
