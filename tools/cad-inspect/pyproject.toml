@@ -1,0 +1,22 @@
+[project]
+name = "cad-inspect"
+version = "0.1.0"
+description = "Fixed, read-only measuring tools for CAD outputs, served over MCP (docs/decisions.md D22)."
+readme = "README.md"
+authors = [{ name = "Louis Manestar" }]
+requires-python = ">=3.13" # matches the agentic-cad/freecad image (Debian trixie)
+dependencies = [
+    "mcp==2.3.0",
+    "trimesh==5.2.2",
+    "scipy>=1.15", # trimesh needs it to count bodies (connected components); the image has 1.15 from Debian
+]
+
+[project.scripts]
+cad-inspect = "cad_inspect.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.9.2,<0.10.0"]
+build-backend = "uv_build"
