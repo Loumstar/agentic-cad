@@ -22,6 +22,7 @@ These decisions were agreed between Louis and Claude in the setup sessions on 20
 - Deploying to the cloud or the home OS.
 - A *building* MCP.
 - Running several solution variants and ranking them.
+- Owning the harness, i.e. writing the agent loop with the Claude Agent SDK or the Messages API instead of configuring Claude Code. *Why it's worth doing later:* it would enforce isolation that currently depends on instructions (no `CLAUDE.md`, no other runs), it suits jobs on the home OS, and Louis wants to learn it. Specs, knowledge, skill text and the MCP tools all carry over.
 
 ## Spec (`/cad-spec`)
 
@@ -109,6 +110,33 @@ These decisions were agreed between Louis and Claude in the setup sessions on 20
 
 **D31. Work goes step by step.** Louis reviews every change.
 
+## Versioning and comparing runs
+
+**D32. A run's result depends on three versioned inputs**, plus the model and run-to-run randomness:
+- **The spec:** `experiments/<name>/spec.md` and `reference/`.
+- **The knowledge:** `knowledge/`.
+- **The harness:** everything that controls *how* the agents work, whatever the problem. That's the skills, agent definitions, tools, the Docker image and the spec template (`.claude/`, `tools/`, `docker/`, `experiments/_template/`).
+
+Claude Code itself is the underlying harness. Ours is configuration on top of it.
+
+**D33. Commits use Conventional Commits with the standard types only**, checked by commitlint. The domain goes in the **scope**:
+
+| Change | Example |
+|---|---|
+| Knowledge | `feat(knowledge): ...` (add a note) / `fix(knowledge): ...` (correct one) |
+| Spec | `feat(spec): jobo v1, ...` / `fix(spec): jobo v1.1, ...` |
+| Build run | `test(run): jobo S1 2026-12-08` |
+| Judge report | `test(eval): jobo S1 2026-12-08` |
+| Harness | `feat(inspect)`, `fix(skills)`, `refactor(agents)`, `feat(template)`, `build(docker)` |
+| Repo setup | `chore(repo): ...` |
+| Docs | `docs: ...` |
+
+*Why:* no invented types, so anyone who knows commitlint can read the history. The scope separates the three inputs. A local hook fits because Louis is the only contributor. With a team, the same checks would move to pull requests with a CI check.
+
+A hook also checks paths. Design data (`knowledge`, `spec`, `run`, `eval`) changes **only** in a commit with the matching scope, and such a commit changes nothing else. Harness and docs commits are free to touch other harness and docs paths. Changes that depend on each other become separate commits, one after the other.
+
+**D34. Each run records the version of all three inputs** in `meta.md`: the spec, knowledge and harness commits, plus the model. It also flags any of them with uncommitted changes, because a hash doesn't describe uncommitted edits. Compare two runs fairly only if they differ in one input and have no uncommitted changes.
+
 ## Accepted risks
 
 - **The judge's isolation is enforced only by instructions.** It has no shell, but nothing technically stops it opening files it shouldn't read. Proper enforcement means running it in a sandbox later.
@@ -129,9 +157,10 @@ These decisions were agreed between Louis and Claude in the setup sessions on 20
 
 ## Build order (step by step, each reviewed by Louis)
 
-1. Documentation and `git init`: this step.
-2. The Docker image: headless FreeCAD + trimesh.
-3. The `cad-inspect` MCP server, one tool at a time, registered in `.mcp.json`.
-4. Connect the judge agent to `cad-inspect`.
-5. A smoke test: build a simple test part, then judge it, end to end.
-6. The first real spec: Jobo 1540, through `/cad-spec`.
+1. Documentation and `git init`: done.
+2. Commit conventions: commitlint and the path-check hook.
+3. The Docker image: headless FreeCAD + trimesh.
+4. The `cad-inspect` MCP server, one tool at a time, registered in `.mcp.json`.
+5. Connect the judge agent to `cad-inspect`.
+6. A smoke test: build a simple test part, then judge it, end to end.
+7. The first real spec: Jobo 1540, through `/cad-spec`.

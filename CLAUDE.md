@@ -60,6 +60,9 @@ docs/decisions.md             # every agreed decision, with the reason; plus hyp
 knowledge/                    # notes shared by builder and judge (format: knowledge/README.md)
   conventions.md  engineering.md  printing.md  tools/freecad.md
 tools/cad-inspect/            # the judge's measuring tools (MCP server, runs in Docker): README.md is the design
+docker/                       # the shared image: headless FreeCAD + trimesh + cad-inspect (build order step 3)
+.githooks/commit-msg          # commitlint + scope/path check (D33)
+package.json, commitlint.config.mjs
 .claude/skills/               # cad-spec, cad-build, cad-eval, cad-note
 .claude/agents/cad-evaluator.md
 experiments/
@@ -84,6 +87,9 @@ experiments/
 - **Go step by step.** Louis reviews every change, so make small changes one at a time. Don't make one big change.
 - **No conda or mamba** on the host. Tooling runs in Docker, which needs Docker Desktop running. Keep the setup simple.
 - **Git:** this is a local repo. Commit only when asked, or as part of `/cad-note` and `/cad-spec` sign-off. Louis handles the remote and all pushing.
+  - Commit messages use Conventional Commits with the standard types only. The domain goes in the scope: `knowledge`, `spec`, `run`, `eval`, `inspect`, `skills`, `agents`, `template`, `docker`, `repo`.
+  - One kind of change per commit. The `commit-msg` hook in `.githooks/` enforces both (D33).
+  - In a fresh clone, run `npm install`, then `git config core.hooksPath .githooks`.
 - **Capturing knowledge:** when Louis explains an engineering principle, a printing problem or a tool quirk, offer to save it with `/cad-note`. Design conventions such as units go in `knowledge/conventions.md`, not in this file.
 - **Decisions:** when a decision is made or changed, record it in `docs/decisions.md`, with its reason.
 - **Notion:** the experiment pages live under Projects / Agentic CAD Designer / Experiments. The Jobo 1540 roller extender is the first problem.
