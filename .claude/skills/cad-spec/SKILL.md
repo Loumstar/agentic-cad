@@ -7,7 +7,7 @@ description: Work with Louis to turn a design problem (a conversation, uploaded 
 
 This is the interactive phase. Louis talks through the problem, uploads files, gives dimensions and discusses solutions. You turn that into `experiments/<name>/spec.md`, based on `experiments/_template/spec.md`.
 
-The builder that reads the spec has no conversation context. If something isn't in the spec, it doesn't exist for the builder. The principles behind this are in `CLAUDE.md`, and the decisions in `docs/decisions.md` (D5–D11).
+The builder that reads the spec has no conversation context. If something isn't in the spec, it doesn't exist for the builder. The principles behind this are in `README.md`, and the decisions in `docs/decisions.md` (D5–D11).
 
 ## Modes
 

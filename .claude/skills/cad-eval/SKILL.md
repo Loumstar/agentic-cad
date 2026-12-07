@@ -21,7 +21,7 @@ This skill judges one run: `$ARGUMENTS`, a path like `experiments/<name>/runs/<r
 - **Never:**
   - `<run>/work/`, `<run>/notes.md` and `<run>/flags.md`, which hold the builder's code, process and flags.
   - Any other run, or any other `eval/` folder.
-  - `CLAUDE.md` and `docs/`. Focus on the spec.
+  - `CLAUDE.md`, `README.md` and `docs/`. Focus on the spec.
 
 You have no shell. You measure and view designs only with `cad-inspect` tools (`tools/cad-inspect/README.md`), plus reading files and viewing images.
 

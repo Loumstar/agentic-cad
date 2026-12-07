@@ -15,7 +15,7 @@ Arguments: `experiments/<name>`, plus a solution ID from spec §8 (default `S1`)
 - Everything in `knowledge/`: the shared notes. Read all of it first.
 - `experiments/<name>/reference/`: only the files the spec names.
 
-Focus on the spec. Ignore the rest of the repository: `CLAUDE.md`, `docs/`, other experiments, and **other runs** (never open them). An earlier design reaches you only when the spec names it in `reference/`. In that case, build a **new** file guided by it, and never edit or copy-modify it.
+Focus on the spec. Ignore the rest of the repository: `CLAUDE.md`, `README.md`, `docs/`, other experiments, and **other runs** (never open them). An earlier design reaches you only when the spec names it in `reference/`. In that case, build a **new** file guided by it, and never edit or copy-modify it.
 
 ## How to decide
 
