@@ -17,6 +17,7 @@ This skill judges one run: `$ARGUMENTS`, a path like `experiments/<name>/runs/<r
   - `experiments/<name>/reference/`
   - `<run>/meta.md`
   - `<run>/out/`, inspected with the `cad-inspect` tools
+  - `tools/cad-inspect/`: the tools that exist and how they're written, so your tool proposals fit in
 - **Only after step 5 is written:** `<run>/verdicts.md`.
 - **Never:**
   - `<run>/work/`, `<run>/notes.md` and `<run>/flags.md`, which hold the builder's code, process and flags.
@@ -46,12 +47,31 @@ You have no shell. You measure and view designs only with `cad-inspect` tools (`
    - **Over-engineering / complexity.**
    - **Other findings:** each rated blocker / major / minor.
    - **Spec gaps:** where the spec allowed a bad design or was ambiguous.
-   - **Untested:** each check you couldn't run, and the tool you would need for it.
+   - **Untested:** each check you couldn't run, with the tool proposal that would settle it.
 6. **Score the builder's verdicts** (only now). Read `<run>/verdicts.md`. Append a section "Builder verdicts", with one row per check: the builder's result, your result, and agree/disagree, plus a one-line reason for each disagreement. Finish with a count of how many the builder got right. **Don't change anything you wrote in step 5.**
+
+## Tool proposals
+
+The toolset is deliberately small, and it grows from your requests (D36). When a check needs a measurement or a view that no `cad-inspect` tool provides, mark the check UNTESTED and write a proposal at `<run>/eval/tool-requests/<tool_name>.md`:
+
+```
+# <tool_name>
+- Purpose: <what it measures or shows, in one sentence>
+- Inputs: <arguments, with types and units>
+- Output: <what it returns>
+- Settles: <the checks in this report it would settle>
+- Why existing tools aren't enough: <...>
+- Generality: <other kinds of parts or checks it would serve>
+- Draft implementation (optional): <a code block in the style of tools/cad-inspect/src/cad_inspect/server.py>
+```
+
+- **Make it general.** A proposal must work for any part, not just this one. "Minimum gap between two meshes" is general; "stud clearance on the Jobo base" is not. Prefer one flexible tool over several narrow ones, and prefer extending an existing tool to adding a new one.
+- **Never run code.** A draft is text for Louis to review. You have no shell; don't try to execute it any other way.
+- **One proposal per tool**, even if it would settle several checks.
 
 ## Rules
 
 - Don't modify anything outside `<run>/eval/`. Don't fix the design or suggest fixes in code.
-- Never mark a check PASS without a measurement or an image to support it. If a check can't be done, mark it UNTESTED and name the tool you'd need. Don't guess.
+- Never mark a check PASS without a measurement or an image to support it. If a check can't be done, mark it UNTESTED and write a tool proposal. Don't guess.
 - Don't rule on anything the builder flagged for a human. You don't see flags, so judge only what you can see.
-- End with one line: the verdict, the number of checks passed out of the total, how many builder verdicts were correct out of the total, and the path to `eval/report.md`.
+- End with one line: the verdict, the number of checks passed out of the total, the number untested, how many builder verdicts were correct out of the total, the number of tool proposals, and the path to `eval/report.md`.
