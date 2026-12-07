@@ -146,6 +146,15 @@ A hook also checks paths. Design data (`knowledge`, `spec`, `run`, `eval`) chang
 **D35. `README.md` and `CLAUDE.md` are split** (2026-12-07). The vision, principles and workflow live in `README.md`, for people reading the repo. `CLAUDE.md` is short, process-only instructions for tooling sessions.
 *Why:* Claude Code loads `CLAUDE.md` into every session automatically, builders included, while a README is only read when an agent chooses to open it. So less reaches the builder unasked (H4), and the repo has a proper front page.
 
+**D36. Inspection tools are built only when a judge asks for them** (2026-12-07). We don't guess tools in advance. The loop:
+1. The judge runs on a real job with the tools that exist.
+2. For every check it can't complete, it writes a **tool proposal** in `eval/tool-requests/`. A proposal is a spec for a *general* tool (any part, not this one), and may include draft code. The judge **never runs** that code.
+3. Louis and Claude review each proposal, generalize it or merge it with existing tools, then implement it with tests.
+4. The judge reruns fresh.
+
+`inspect_dimensions` is the only tool built so far, and it serves as the placeholder.
+*Why:* building tools on guesses wastes effort on tools nobody needs. Letting the judge write and run its own code would break D16/D22, and an agent focused on one part writes tools for that part. Reviewing each proposal is what makes the tools general. The loop is slow at first, but each tool is reused by every later part.
+
 ## Accepted risks
 
 - **The judge's isolation is enforced only by instructions.** It has no shell, but nothing technically stops it opening files it shouldn't read. Proper enforcement means running it in a sandbox later.
@@ -169,7 +178,7 @@ A hook also checks paths. Design data (`knowledge`, `spec`, `run`, `eval`) chang
 1. Documentation and `git init`: done.
 2. Commit conventions: commitlint and the path-check hook.
 3. The FreeCAD image (`docker/freecad.Dockerfile`): done. The smoke test passed: a `Params` spreadsheet drives the labelled features, then the part is saved as FCStd, exported as STL, and checked with trimesh.
-4. The `cad-inspect` MCP server (`docker/inspect.Dockerfile`), one tool at a time, registered in `.mcp.json`.
-5. Connect the judge agent to `cad-inspect`.
-6. A smoke test: build a simple test part, then judge it, end to end.
-7. The first real spec: Jobo 1540, through `/cad-spec`.
+4. The `cad-inspect` MCP server (`docker/inspect.Dockerfile`) with one placeholder tool, `inspect_dimensions`, registered in `.mcp.json`: done.
+5. The first real spec: Jobo 1540, through `/cad-spec`. (The separate smoke-test step was dropped: Jobo is the first end-to-end run.)
+6. The first build: `/cad-build` on Jobo in a fresh session.
+7. The first judgement: `/cad-eval` on that run, then the D36 tool loop until the judge can complete its review.

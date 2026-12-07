@@ -1,6 +1,6 @@
 # cad-inspect
 
-**Status:** being built one tool at a time. Only `inspect_dimensions` is built so far. Build order step 4 is in `docs/decisions.md`.
+**Status:** one tool, `inspect_dimensions`, which serves as the placeholder. Further tools are built only when a judge asks for one in a tool proposal (D36 in `docs/decisions.md`).
 
 The server is a uv project: `src/cad_inspect/server.py`, using MCP Python SDK 2.3.0 (`MCPServer`). Dependencies are pinned in `pyproject.toml` and `uv.lock`.
 
@@ -27,9 +27,11 @@ Claude Code starts the image from `.mcp.json`, with the repo mounted **read-only
 - Some checks can't be judged by eye, such as a 0.1–0.2 mm clearance. They need exact measurements.
 - Fixed tools, written once and reviewed by Louis, keep what an agent can do under control. That's the first step towards agents that don't need to write code at all.
 
-## Planned tools
+## Tools
 
 All paths are relative to the repo root, which is mounted into the container. Lengths are in millimetres.
+
+Only the tool marked ✅ exists. The rest are **candidates**: early guesses kept for reference, not commitments. A tool gets built only when a judge's proposal asks for it, after review (D36). The proposal may well differ from the guess here.
 
 | Tool | Input | Returns | Used for |
 |---|---|---|---|
@@ -41,7 +43,12 @@ All paths are relative to the repo root, which is mounted into the container. Le
 | `read_parameters` | FCStd path | Spreadsheet parameters (name, value, description) and features (label, type, description) | Reading the design intent |
 | `overhang_report` | STL path, build direction, angle limit | Area above the overhang limit, and where it is | Printing without supports |
 
-New tools are added only when the judge reports a check as UNTESTED for lack of one (D23).
+## Adding a tool
+
+1. A judge's proposal (`experiments/<name>/runs/<run>/eval/tool-requests/<tool>.md`) is reviewed with Louis.
+2. Generalize it: it must work for any part, not just the one that prompted it. If an existing tool can be extended instead, extend it.
+3. Implement it in `server.py`, following the same rules: a fixed purpose, a read-only, checked path, and `ToolError` for anticipated failures. Add tests.
+4. Rebuild the image, then rerun the judge fresh.
 
 ## Runtime (planned)
 

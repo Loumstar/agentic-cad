@@ -84,4 +84,4 @@ experiments/
 
 ## Status
 
-Built so far: the workflow, the skills, the knowledge base structure, the commit conventions and the FreeCAD image. Next up: `cad-inspect` one tool at a time, then an end-to-end smoke test, then the first real spec (a Jobo 1540 roller extender). The full build order is in `docs/decisions.md`.
+Built so far: the workflow, the skills, the knowledge base structure, the commit conventions and the FreeCAD image. `cad-inspect` has one placeholder tool. Next up: the first real spec (a Jobo 1540 roller extender), built and judged end to end. The judge then asks for the inspection tools it needs, and we build them as it asks (D36). The full build order is in `docs/decisions.md`.
