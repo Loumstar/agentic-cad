@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# FreeCAD backups
+*.FCBak
+
+# Old notebook outputs (experiments/rod_bracket writes to ./out)
+experiments/rod_bracket/out/
+
+# Local Claude Code settings
+.claude/settings.local.json
