@@ -1,0 +1,6 @@
+#!/bin/sh
+# Lint the commit message, then check that its scope matches the paths it changes (docs/decisions.md D33).
+set -e
+
+npx --no -- commitlint --edit "$1"
+sh "$(dirname "$0")/check-scope-paths.sh" "$1"

@@ -1,0 +1,9 @@
+{
+  "name": "agentic-cad",
+  "private": true,
+  "description": "Repo tooling only: commit message linting (docs/decisions.md D33).",
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0"
+  }
+}
