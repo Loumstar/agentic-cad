@@ -1,6 +1,6 @@
 # Decisions
 
-These decisions were agreed between Louis and Claude in the setup sessions on 2026-12-06 and 2026-12-07. Each one has a reason. To change a decision, edit its entry (don't delete it), note the date, and update `CLAUDE.md` if it's affected.
+These decisions were agreed between Louis and Claude in the setup sessions on 2026-12-06 and 2026-12-07. Each one has a reason. To change a decision, edit its entry (don't delete it), note the date, and update `README.md` (or `CLAUDE.md`, for working process) if it's affected.
 
 ## Purpose and scope
 
@@ -136,6 +136,9 @@ Claude Code itself is the underlying harness. Ours is configuration on top of it
 A hook also checks paths. Design data (`knowledge`, `spec`, `run`, `eval`) changes **only** in a commit with the matching scope, and such a commit changes nothing else. Harness and docs commits are free to touch other harness and docs paths. Changes that depend on each other become separate commits, one after the other.
 
 **D34. Each run records the version of all three inputs** in `meta.md`: the spec, knowledge and harness commits, plus the model. It also flags any of them with uncommitted changes, because a hash doesn't describe uncommitted edits. Compare two runs fairly only if they differ in one input and have no uncommitted changes.
+
+**D35. `README.md` and `CLAUDE.md` are split** (2026-12-07). The vision, principles and workflow live in `README.md`, for people reading the repo. `CLAUDE.md` is short, process-only instructions for tooling sessions.
+*Why:* Claude Code loads `CLAUDE.md` into every session automatically, builders included, while a README is only read when an agent chooses to open it. So less reaches the builder unasked (H4), and the repo has a proper front page.
 
 ## Accepted risks
 
