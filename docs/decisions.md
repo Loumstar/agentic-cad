@@ -110,6 +110,7 @@ These decisions were agreed between Louis and Claude in the setup sessions on 20
   - `docker/inspect.Dockerfile` (→ `agentic-cad/inspect`): builds on the FreeCAD image and adds the `cad-inspect` server, so the builder and the judge always share one FreeCAD version.
 - A future backend experiment (e.g. build123d) gets its own `<backend>.Dockerfile`.
 - *Why Debian:* Ubuntu 24.04 has no arm64 FreeCAD package, and 22.04 only has 0.19.
+- Python tools (e.g. `tools/cad-inspect`) are **uv projects**, so they can be installed and tested on the host. The image installs them from their `pyproject.toml`, so the host and Docker share one dependency list. FreeCAD itself stays Docker-only.
 
 **D30. Git is local.** Louis handles the remote and all pushing.
 
