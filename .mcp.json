@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cad-inspect": {
+      "command": "sh",
+      "args": ["-c", "exec docker run -i --rm -v \"$PWD\":/work:ro agentic-cad/inspect"]
+    }
+  }
+}
