@@ -37,13 +37,26 @@ Create `experiments/<name>/runs/<YYYY-MM-DD>-<solution>/`. If it already exists,
 
 | File | Contents | Who reads it |
 |---|---|---|
-| `meta.md` | Date, experiment, solution, spec version and commit (`git log -1 --format=%h -- spec.md`), knowledge commit (`git log -1 --format=%h -- knowledge/`), model | everyone |
+| `meta.md` | The version of each input; format below | everyone |
 | `out/<part>.FCStd` | The parametric model, labelled as `knowledge/conventions.md` says: a `Params` spreadsheet with aliases and descriptions, and meaningful feature labels | Louis, judge |
 | `out/<part>.stl` | One per printable part, in mm | Louis, judge |
 | `verdicts.md` | For each spec §11 check: #, target, your measured value, PASS/FAIL, method. Nothing else | Louis; judge only after its own verdict |
 | `flags.md` | Decisions you assumed, found unclear, or had no principle for, each with its reason; spec gaps (what the spec should have said); note candidates in the `knowledge/` format with `Status: unverified` | Louis only |
 | `notes.md` | Brief process notes: approach, problems, tool friction | Louis only |
 | `work/` | Your code and scratch files | Louis only |
+
+Write `meta.md` **before you start building**, so it records the inputs you actually used:
+
+```
+- Date: <YYYY-MM-DD>
+- Experiment: <name>, solution <S1>
+- Spec: <version from spec header> @ <git log -1 --format=%h -- experiments/<name>/spec.md experiments/<name>/reference>
+- Knowledge: @ <git log -1 --format=%h -- knowledge>
+- Harness: @ <git log -1 --format=%h -- .claude tools docker experiments/_template>
+- Model: <model id>, Claude Code <version>
+```
+
+For each of the spec, knowledge and harness lines, run `git status --porcelain -- <same paths>`. If it prints anything, append `(uncommitted changes!)` to that line.
 
 The parametric file must carry the design intent: the judge sees why each feature exists through its label and description. Don't put your reasoning process or your flags in it.
 

@@ -29,7 +29,7 @@ Notes are commits on top of the model's own engineering knowledge. They push it 
 5. **Write** the note in the standard format. Keep Louis's meaning and numbers exactly. Remove the `<!-- No notes yet -->` placeholder once the file has a note.
    - A note Louis gives directly gets `Source: Louis`, `Status: confirmed`.
    - A note candidate approved from a run gets the experiment and date as its source.
-6. **Commit** locally, staging only the knowledge files you changed: `knowledge(<topic>): <rule>`. Never push.
+6. **Commit** locally, staging only the knowledge files you changed. Use `feat(knowledge): <rule>` for a new note, or `fix(knowledge): <rule>` for a correction. The commit hook rejects a knowledge commit that touches anything else. If `docs/decisions.md` also changed, commit it separately with `docs: ...`. Never push.
 7. **Report** in one short message:
    - The final entry and its file.
    - The commit hash.

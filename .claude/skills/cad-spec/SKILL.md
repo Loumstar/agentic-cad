@@ -54,7 +54,7 @@ The builder that reads the spec has no conversation context. If something isn't 
 7. **Get sign-off.** Present the summary and ask for explicit sign-off.
 8. **Write and commit.**
    - Write `spec.md`, setting the version, status, date and changelog.
-   - Commit it locally: `spec(<name>): v<N> <one-line summary>`.
+   - Commit `spec.md` and `reference/` locally: `feat(spec): <name> v<N>, <one-line summary>`. Use `fix(spec)` for a correction.
    - Print the command to build it in a fresh session:
      ```
      claude "/cad-build experiments/<name> S1"
